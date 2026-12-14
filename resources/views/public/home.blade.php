@@ -33,6 +33,7 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('css/campus.css') }}?v={{ filemtime(public_path('css/campus.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/harivandana-preview.css') }}?v={{ filemtime(public_path('css/harivandana-preview.css')) }}">
 </head>
 <body class="campus-public">
     <a href="#main-content" class="cms-skip-link">{{ __('public.skip_to_content') }}</a>
@@ -41,12 +42,7 @@
     <header class="public-nav sticky-top shadow-sm">
         <nav class="navbar navbar-expand-lg navbar-dark container py-2" aria-label="{{ __('public.nav_home') }}">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ route('public.home') }}">
-                @if(!empty($siteSettings?->logo_url))
-                    <img src="{{ $siteSettings->logo_url }}" alt="" height="36" class="rounded" aria-hidden="true">
-                @else
-                    <i class="fa-solid fa-graduation-cap text-warning fs-4" aria-hidden="true"></i>
-                @endif
-                <span>{{ $siteSettings->site_name ?? 'College Management System' }}</span>
+                <img class="harivandana-logo" src="{{ ($siteSettings->logo_url ?? null) ?: asset('images/harivandana-logo.png') }}" alt="{{ ($siteSettings->site_name ?? null) ?: 'Harivandana College' }} logo">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav"
                     aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation">

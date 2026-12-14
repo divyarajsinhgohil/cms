@@ -4,7 +4,7 @@
 
 ### Harivandana identity preview
 
-`public/css/harivandana-preview.css` is loaded only on the login page and the dashboard route. It applies deep purple, lavender and white based on the supplied college logo, stored unchanged at `public/images/harivandana-logo.png`. Other routes retain Campus Edition until the preview is approved. The complete logo appears on a light surface; the dashboard's light/dark toggle and student chart use the preview palette.
+`public/css/harivandana-preview.css` is loaded on every page, always after `campus.css`: all pages using the application layout, plus login, the public home page, the admission form, the account chooser and the change-password page. It applies deep purple, lavender and white based on the supplied college logo, stored unchanged at `public/images/harivandana-logo.png`, and the logo appears in the header of every page on a light surface. The light/dark toggle and student chart use the same palette. `campus.css` still supplies layout and spacing; colour changes belong in `harivandana-preview.css`.
 
 The active presentation layer is now `public/css/campus.css`, loaded **after** the existing page styles. The older design documentation below describes the base stylesheet; Campus Edition overrides its purple palette with forest green (`#245c4b`), warm ivory (`#f6f5f0`), and muted gold (`#b4975d`). Saved legacy accent values no longer change this palette. The existing light/dark preference remains available.
 
@@ -13,7 +13,7 @@ The active presentation layer is now `public/css/campus.css`, loaded **after** t
 - The management dashboard includes a welcome panel. The public homepage, admission application, account chooser, and password page load the same theme.
 - Student and faculty dashboards include distinct welcome sections and role-specific quick-access links through `components/campus-shortcuts.blade.php`. The student attendance chart uses the campus palette, adapts its axes to dark mode, and respects reduced motion. Sidebar groups use native buttons for keyboard access.
 - Font Awesome and Bootstrap retain their existing CDN dependencies. The campus illustration requires no external service.
-- Maintain future visual changes in `campus.css`. Keep it last in the stylesheet order; existing styles include high-specificity and `!important` rules. Its asset URL includes a modification timestamp to refresh cached styles after changes.
+- Maintain future layout changes in `campus.css` and colour changes in `harivandana-preview.css`. Keep `harivandana-preview.css` last in the stylesheet order, with `campus.css` just before it; existing styles include high-specificity and `!important` rules. Both asset URLs include a modification timestamp to refresh cached styles after changes.
 - Reduced-motion preferences and print layouts are supported. PDF-specific templates are unchanged.
 
 ---

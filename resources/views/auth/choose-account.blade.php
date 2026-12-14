@@ -57,6 +57,7 @@
         .badge-role-student { background: var(--cms-accent-teal); color: #fff; }
     </style>
     <link rel="stylesheet" href="{{ asset('css/campus.css') }}?v={{ filemtime(public_path('css/campus.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/harivandana-preview.css') }}?v={{ filemtime(public_path('css/harivandana-preview.css')) }}">
 </head>
 <body class="campus-auth">
     <div class="brand-strip fixed-top"></div>

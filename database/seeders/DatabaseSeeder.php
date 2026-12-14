@@ -485,5 +485,11 @@ class DatabaseSeeder extends Seeder
             'priority' => 'normal',
             'posted_by' => $adminUser->id,
         ]);
+
+        // 15. Full MCA demo data (faculty, curriculum, students, fees, marks, timetable, files).
+        // Skipped in tests: it generates files on the public disk and the tests don't need it.
+        if (! app()->environment('testing')) {
+            $this->call(McaDemoSeeder::class);
+        }
     }
 }
