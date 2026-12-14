@@ -103,8 +103,9 @@ Route::middleware(['auth'])->group(function () {
     });
 
     // Student Directory & Admissions (management & teachers)
-    Route::middleware('role:management,staff')->group(function () {
-        Route::get('/admissions/export', [StudentImportController::class, 'export'])->name('admissions.export');
+    Route::get('/admissions/export', [StudentImportController::class, 'export'])->middleware('role:management,staff')->name('admissions.export');
+    // Bulk import: management only for now; faculty see a "Coming soon" page.
+    Route::middleware(['role:management,staff', 'soon:management'])->group(function () {
         Route::get('/admissions/import', [StudentImportController::class, 'index'])->name('admissions.import');
         Route::get('/admissions/import/template', [StudentImportController::class, 'template'])->name('admissions.import.template');
         Route::post('/admissions/import/preview', [StudentImportController::class, 'preview'])->name('admissions.import.preview');
@@ -129,8 +130,9 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/sections/divide-equally', [SectionController::class, 'divideEqually'])->name('sections.divide_equally');
     });
 
-    // Hostel Facilities & Outpasses
-    Route::get('/hostels', [HostelController::class, 'index'])->name('hostels.index');
+    // Hostel Facilities & Outpasses. The page lists every student's room, so students see a
+    // "Coming soon" page until a student-only hostel view exists.
+    Route::get('/hostels', [HostelController::class, 'index'])->middleware('soon:management,staff')->name('hostels.index');
     Route::middleware('role:management')->group(function () {
         Route::post('/hostels/room', [HostelController::class, 'storeRoom'])->name('hostels.room.store');
         Route::post('/hostels/allot', [HostelController::class, 'allotRoom'])->name('hostels.allot');
@@ -220,8 +222,9 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/broadcasts/{broadcast}', [BroadcastController::class, 'destroy'])->name('broadcasts.destroy');
     });
 
-    // Dedicated WhatsApp Hub & Messaging Center
-    Route::middleware('role:management,staff')->group(function () {
+    // Dedicated WhatsApp Hub & Messaging Center: management only for now; faculty see a
+    // "Coming soon" page and nothing is sent.
+    Route::middleware(['role:management,staff', 'soon:management'])->group(function () {
         Route::get('/whatsapp', [WhatsAppController::class, 'index'])->name('whatsapp.index');
         Route::post('/whatsapp/send-direct', [WhatsAppController::class, 'sendDirect'])->name('whatsapp.send_direct');
         Route::post('/whatsapp/triggers', [WhatsAppController::class, 'updateTriggers'])->middleware('role:management')->name('whatsapp.triggers');

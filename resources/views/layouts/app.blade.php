@@ -382,9 +382,7 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('css/campus.css') }}?v={{ filemtime(public_path('css/campus.css')) }}">
-    @if(request()->routeIs('dashboard'))
-        <link rel="stylesheet" href="{{ asset('css/harivandana-preview.css') }}?v={{ filemtime(public_path('css/harivandana-preview.css')) }}">
-    @endif
+    <link rel="stylesheet" href="{{ asset('css/harivandana-preview.css') }}?v={{ filemtime(public_path('css/harivandana-preview.css')) }}">
 </head>
 <body>
     <a href="#main-content" class="cms-skip-link">{{ __('public.skip_to_content') }}</a>
@@ -394,16 +392,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top no-print" aria-label="Main navigation">
         <div class="container-fluid px-4">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-white fs-4" href="{{ route('dashboard') }}">
-                @if(request()->routeIs('dashboard'))
-                    <img class="harivandana-logo" src="{{ asset('images/harivandana-logo.png') }}" alt="Harivandana College — affiliated to Saurashtra University">
-                @elseif(!empty($siteSettings?->logo_url))
-                    <img src="{{ $siteSettings->logo_url }}" alt="Logo" height="32" class="rounded">
-                @else
-                    <i class="fa-solid fa-graduation-cap text-warning fs-3"></i>
-                @endif
-                @unless(request()->routeIs('dashboard'))
-                    <span>{{ $siteSettings->site_name ?? 'CMS College of Technology' }}</span>
-                @endunless
+                <img class="harivandana-logo" src="{{ ($siteSettings->logo_url ?? null) ?: asset('images/harivandana-logo.png') }}" alt="{{ ($siteSettings->site_name ?? null) ?: 'Harivandana College' }} logo">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"

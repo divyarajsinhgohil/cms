@@ -55,18 +55,15 @@
         .photo-preview { width: 100px; height: 100px; object-fit: cover; border-radius: 0.75rem; border: 2px dashed var(--cms-border); }
     </style>
     <link rel="stylesheet" href="{{ asset('css/campus.css') }}?v={{ filemtime(public_path('css/campus.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/harivandana-preview.css') }}?v={{ filemtime(public_path('css/harivandana-preview.css')) }}">
 </head>
 <body class="campus-apply">
     <a href="#apply-form" class="cms-skip-link">{{ __('public.skip_to_content') }}</a>
     <div class="brand-strip fixed-top"></div>
 
     <div class="apply-header animate-fade-down">
-        @if(!empty($siteSettings?->logo_url))
-            <img src="{{ $siteSettings->logo_url }}" alt="{{ $siteSettings->site_name ?? 'College logo' }}" height="56" class="rounded mb-2">
-        @else
-            <i class="fa-solid fa-graduation-cap text-warning fs-1 mb-2" aria-hidden="true"></i>
-        @endif
-        <h1 class="h2 fw-bold mb-1">{{ $siteSettings->site_name ?? 'College Management System' }}</h1>
+        <img class="harivandana-logo mb-3" src="{{ ($siteSettings->logo_url ?? null) ?: asset('images/harivandana-logo.png') }}" alt="{{ ($siteSettings->site_name ?? null) ?: 'Harivandana College' }} logo">
+        <h1 class="h2 fw-bold mb-1">{{ ($siteSettings->site_name ?? null) ?: 'Harivandana College' }}</h1>
         <p class="mb-2 opacity-75">{{ __('public.apply_subtitle') }}</p>
         <div class="d-flex justify-content-center gap-2 flex-wrap">
             @include('components.language-switcher')

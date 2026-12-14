@@ -47,6 +47,8 @@ There are three roles. Every action is checked on the **server** (route middlewa
 | Hostel rooms and allotment | ✅ | ❌ | ❌ |
 | WhatsApp campaigns, broadcasts, site settings | ✅ | ❌ | ❌ |
 
+Some pages are not open to every role yet. Opening them shows a **Coming soon** page and nothing is shown or changed: the hostel page for students, and WhatsApp messaging and bulk student import for faculty. This is handled by the `soon:` route middleware (`app/Http/Middleware/ShowComingSoonUnlessRole.php`).
+
 ---
 
 ## Modules
@@ -143,6 +145,8 @@ All demo accounts use the password `password`. The quick-fill demo buttons on th
 | Management | admin@cms.edu |
 | Staff | faculty@cms.edu |
 | Student | student@cms.edu |
+
+`migrate --seed` also runs `McaDemoSeeder`, which fills the MCA course with complete demo data: 4 more faculty, the full 4-semester curriculum, 16 more students in Semester 1 and Semester 3 (with sections, roll numbers and photos), fees, attendance, exam marks, results, the weekly timetable, notes and assignments, syllabi, notices, hostel rooms, leave, complaints and admission applications. It also generates the photos and PDFs those records link to. Extra logins (password `password`) include `nilesh.joshi@cms.edu` (staff), `aarav@cms.edu` (Semester 3 student) and `yash@cms.edu` (Semester 1 student). To add it to an existing database, run `php artisan db:seed --class=McaDemoSeeder`; running it again adds nothing new.
 
 **Change these passwords before putting the app on a real server.** New passwords must be at least 8 characters and contain letters and numbers.
 
